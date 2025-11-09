@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Galeri Alternating Image & Text</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+    <style>
+      /* ===== FONT PIXEL ===== */
+      @import url('http://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  
+      /* ===== RESET ===== */
+    /* :root{
+      --gap: 24px;
+      --max-width: 1000px;
+      --accent: #2b6cb0;
+      --bg: #f7f9fc;
+      --card-bg: #ffffff;
+      --radius: 12px;
+      --text-color: #1f2937;
+    } */
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      margin:0;
+      font-family: 'Press Start 2P', cursive;
+      background-image: url('img/beranda1.png'); /* ← Ganti dengan gambar kamu */
+      color: #1a3e2a;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+        header {
+      background: rgba(240, 255, 240, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 3px solid #1a3e2a;
+    }
+            .logo {
+            font-size: 18px;
+            color: #1a3e2a;
+        }
+
+    nav a {
+      text-decoration: none;
+      color: #1a3e2a;
+      margin: 0 15px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #2e8b57;
+    }
+
+    .join-btn {
+      background: #2e8b57;
+      color: #fff;
+      padding: 10px 20px;
+      border: 3px solid #1a3e2a;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .join-btn:hover {
+      background: #3fbf78;
+    }
+
+    .container{
+      width:100%;
+      max-width: var(--max-width);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .row{
+      display: flex;
+      gap: var(--gap);
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+
+    /* two columns: image & content */
+    .row .media,
+    .row .content{
+      flex: 1 1 50%;
+    }
+
+    .media{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding: 6px;
+    }
+
+    .media img{
+      width:100%;
+      height:auto;
+      max-width:460px;
+      border-radius: 10px;
+      display:block;
+      object-fit:cover;
+      box-shadow: 0 6px 16px rgba(11,15,30,0.06);
+    }
+
+    .content{
+      padding: 6px 10px;
+    }
+
+    .title{
+      margin:0 0 8px 0;
+      font-size:1.2rem;
+      font-weight:600;
+      color:var(--accent);
+    }
+
+    .description{
+      margin:0;
+      color: #334155;
+    }
+
+    /* reverse layout (image on right, text on left) */
+    .row.reverse{
+      flex-direction: row-reverse;
+    }
+
+    /* small screens: stack vertically, image on top */
+    @media (max-width: 780px){
+      .row{
+        flex-direction: column;
+        text-align: left;
+      }
+      .row.reverse{
+        flex-direction: column;
+      }
+      .media img{
+        max-width: 100%;
+      }
+    }
+
+    /* helper: small caption */
+    .caption{
+      margin-top:8px;
+      font-size:0.85rem;
+      color:#64748b;
+    }
+
+    /* spacing between multiple row items */
+    .spacer{ height: 6px; background: transparent; }
+  </style>
+</head>
+
+  <header>
+    <div class="logo">🌿 EcoVerse</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="testing.html">Challenge</a>
+      <a href="community.html">Community</a>
+      <a href="test.html">Showcase</a>
+    </nav>
+    <a href="profile.html"><button class="join-btn">Profile tim</button></a>
+  </header>
+<body>
+  <main class="container" role="main">
+
+    <!-- Row 1: Image left, text right -->
+    <section class="row" aria-labelledby="item1-title">
+      <div class="media">
+        <img src="img/panelsurya.png" alt="Deskripsi foto 1">
+      </div>
+      <div class="content bg-white rounded">
+        <h2 id="item1-title" class="title">Judul Foto 1</h2>
+        <p class="description">
+          Ini adalah contoh teks yang menjelaskan foto pertama. Anda dapat menulis beberapa paragraf sehingga pengguna mendapatkan konteks atau cerita di balik gambar.
+        </p>
+        <p class="caption">Keterangan kecil / tanggal / sumber</p>
+      </div>
+    </section>
+
+    <!-- Row 2: Image right, text left -->
+    <section class="row reverse" aria-labelledby="item2-title">
+      <div class="media">
+        <img src="https://via.placeholder.com/800x500?text=Foto+2" alt="Deskripsi foto 2">
+      </div>
+      <div class="content">
+        <h2 id="item2-title" class="title">Judul Foto 2</h2>
+        <p class="description">
+          Contoh teks untuk foto kedua. Karena baris ini diberi kelas <code>reverse</code>, gambar akan tampil di sebelah kanan pada layar lebar.
+        </p>
+        <p class="caption">Keterangan kecil / tanggal / sumber</p>
+      </div>
+    </section>
+
+    <!-- Row 3: Image left, text right (lanjutkan pola) -->
+    <section class="row" aria-labelledby="item3-title">
+      <div class="media">
+        <img src="https://via.placeholder.com/800x500?text=Foto+3" alt="Deskripsi foto 3">
+      </div>
+      <div class="content">
+        <h2 id="item3-title" class="title">Judul Foto 3</h2>
+        <p class="description">Teks pendukung untuk foto ketiga. Tambahkan link, tombol, atau markup lain bila perlu.</p>
+        <p class="caption">Keterangan kecil / tanggal / sumber</p>
+      </div>
+    </section>
+
+    <!-- Row 4: Image right, text left -->
+    <section class="row reverse" aria-labelledby="item4-title">
+      <div class="media">
+        <img src="https://via.placeholder.com/800x500?text=Foto+4" alt="Deskripsi foto 4">
+      </div>
+      <div class="content">
+        <h2 id="item4-title" class="title">Judul Foto 4</h2>
+        <p class="description">Contoh teks untuk baris keempat.</p>
+        <p class="caption">Keterangan kecil / tanggal / sumber</p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
